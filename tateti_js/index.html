@@ -1,0 +1,21 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento (HTML5) -->
+<html lang="es"> <!-- Idioma del documento: español -->
+<head>
+<meta charset="utf-8" /> <!-- Codificación de caracteres UTF-8 -->
+<meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Escala responsive en móviles -->
+<title>Ta‑Te‑Ti (simple)</title> <!-- Título de la pestaña -->
+<link rel="stylesheet" href="tateti.css">
+</head>
+<body>
+    <div class="wrap"> <!-- Contenedor principal -->
+        <h1>Ta‑Te‑Ti</h1> <!-- Título visible -->
+        <div id="status" class="status">Turno: X</div> <!-- Estado inicial del juego -->
+        <div id="board" class="board" role="grid" aria-label="Tablero de Ta‑Te‑Ti"></div> <!-- Tablero (se llena con JS) -->
+        <div class="actions"> <!-- Contenedor de botones de acción -->
+            <button id="reset" class="simple">Reiniciar</button> <!-- Botón para reiniciar -->
+        </div>
+    </div>
+
+<script type="module" src="tateti.js"> </script>
+</body>
+</html>

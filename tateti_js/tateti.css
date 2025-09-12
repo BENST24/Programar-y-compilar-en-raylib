@@ -1,0 +1,90 @@
+/* =============================
+   Estilos mínimos (CSS)
+   ============================= */
+
+/* Paleta y variables reutilizables */
+:root {
+    --line: #ccc;          /* color de bordes del tablero */
+    --x: #1a73e8;          /* color para X */
+    --o: #e53935;          /* color para O */
+}
+
+/* Reset básico y tipografía */
+html, body { 
+    height: 100%;          /* que ocupen el alto total */
+    margin: 0;             /* quitar márgenes por defecto */
+    font-family: system-ui, sans-serif; /* tipografía del sistema */
+}
+
+/* Centrar el contenido vertical y horizontalmente */
+body { 
+    display: grid;         /* usar grid para centrar */
+    place-items: center;   /* centrar en ambos ejes */
+}
+
+/* Contenedor principal */
+.wrap { 
+    width: 320px;          /* ancho fijo pensado para móvil/desktop chico */
+    max-width: 94vw;       /* no pasar el ancho de la ventana en móviles */
+}
+
+/* Título */
+h1 { 
+    font-size: 1.25rem;    /* tamaño moderado */
+    margin: 0 0 .5rem;     /* espacio inferior */
+    text-align: center;    /* centrar texto */
+}
+
+/* Texto de estado (turno/resultado) */
+.status { 
+    margin: .5rem 0 .75rem; /* separación vertical */
+    text-align: center;     /* centrar texto */
+}
+
+/* Grilla del tablero 3x3 */
+.board {
+    display: grid;                     /* grilla CSS */
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas del mismo ancho */
+    gap: 6px;                          /* separación entre celdas */
+}
+
+/* Botón/celda del tablero */
+.cell {
+    width: 100%;               /* llenar el ancho de la celda de la grilla */
+    aspect-ratio: 1/1;         /* mantener cuadrado */
+    font-size: 2.2rem;         /* tamaño del símbolo X/O */
+    font-weight: 700;          /* negrita para buena legibilidad */
+    display: grid;             /* centrar el contenido */
+    place-items: center;       /* centrar en ambos ejes */
+    cursor: pointer;           /* mano al pasar (clickeable) */
+    border: 1px solid var(--line); /* borde fino gris */
+    border-radius: 6px;        /* esquinas levemente redondeadas */
+    background: #fff;          /* fondo blanco */
+}
+
+/* Apariencia cuando ya no es interactiva */
+.cell:disabled { 
+    cursor: default;           /* cursor normal */
+    background: #f7f7f7;       /* gris suave */
+}
+
+/* Colores según pieza */
+.cell.x { color: var(--x); }   /* azul para X */
+.cell.o { color: var(--o); }   /* rojo para O */
+
+/* Contenedor de acciones (botones) */
+.actions { 
+    margin-top: .75rem;        /* separación superior */
+    display: flex;             /* layout en fila */
+    gap: 8px;                  /* separación entre botones */
+    justify-content: center;   /* centrar botones */
+}
+
+/* Botón simple genérico */
+button.simple { 
+    padding: .5rem .75rem;     /* relleno interno */
+    border: 1px solid #bbb;    /* borde gris */
+    background: #fff;          /* fondo blanco */
+    border-radius: 6px;        /* esquinas redondeadas */
+    cursor: pointer;           /* cursor de mano */
+}
